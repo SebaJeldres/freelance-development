@@ -122,3 +122,50 @@ const dobles = numeros.map(n => n * 2); // [2, 4, 6, 8]
 
 //.filter() crea un nuevo array solo con los elementos que cumplan una condicion
 const pares = numeros.filter(n => n % 2 === 0); // [2, 4]
+
+
+//---------------
+//Objetos
+//---------------
+
+//Acesso
+//Se puede acceder usando notación de punto (cuando conoces el nombre exacto de la propiedad) o notación de corchetes (útil para nombres dinámicos o con espacios).
+
+const user = {
+    nombre: "Laura",
+    edad: 28,
+    rol: "admin"
+};
+
+
+user.nombre; // "Laura"
+usuario["edad"]; // 28
+
+const clave = "rol";
+usuario[clave];  //admin
+
+
+//Modificacion
+//Puedes cambiar valores existentes, agregar nuevas propiedades o eliminarlas.
+
+user.edad = 29; // modifica prioridad existente
+user.pais = "Chile"; // agrega una nueva propiedad
+delete user.rol; //elimina una propiedad
+
+
+//Recorrido de datos
+//Los objetos no son iterables directamente, por lo que se convierten sus claves o valores en arrays usando Object.* o se usa for...in.
+
+//objetc.keys() / object.values() / object.entries()
+object.keys(user); //["nombre", "edad", "pais"]
+object.values(user); // ["Laura", "29", "Chile"]
+
+//Recorrer clave y valor al mismo tiempo (recomendado)
+for (const [clave, valor] of object.entries(user)) {
+    console.log('${clave}: ${valor}');
+}
+
+//for...in recorre las claves del objeto
+for (const clave in user) {
+    console.log(clave, user[clave]);
+}
