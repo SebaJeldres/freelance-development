@@ -80,3 +80,45 @@ const dividir = (a, b) => a / b;
 
 //Si hay un solo parametro los parentesis son opcionales
 const duplicar = n => n * 2;
+
+
+//-----------------
+//Arrays
+//-----------------
+
+//Acesso
+//Se accede a los elementos mediante su índice (empezando desde 0) o usando .at() (que admite índices negativos desde el final).
+
+const frutas = ["manzana", "pera", "platano"];
+
+frutas[0]; //manzana
+frutas.at(-1); // "platano, ultimo elemento"
+
+
+//Modificacion
+//Puedes alterar elementos directamente por su índice o usar métodos integrados para agregar y quitar elementos.
+
+frutas[1] = "uva"; //Reemplaza "pera" por "uva"
+frutas.push("naranja"); // Agrega al final
+frutas.unshift("fresa"); // Agrega al inicio
+frutas.pop(); // elimina el ultimo
+frutas.shift(); // elimina el primero
+
+// Recorido de datos
+//Los métodos funcionales modernos son la forma más limpia de recorrer y transformar arrays:
+
+const numeros = [];
+
+// for...of para ejecutar acciones simples por cada elemento
+for (const num of numeros) {
+    console.log(num);
+}
+
+//.forEach(); ejecuta una funcion por cada elemento (no delvuelve nada)
+numeros.forEach(n => console.log(n * 2));
+
+//.map() Crea un nuevo array transformando cada elemento
+const dobles = numeros.map(n => n * 2); // [2, 4, 6, 8]
+
+//.filter() crea un nuevo array solo con los elementos que cumplan una condicion
+const pares = numeros.filter(n => n % 2 === 0); // [2, 4]
