@@ -323,3 +323,53 @@ const actualizacion = { edad: 31, pais: "Chile" };
 
 const perfilCompleto = { ...datosBase, ...actualizacion, activo: true };
 // Resultado: { nombre: "Diego", edad: 31, rol: "User", pais: "Chile", activo: true }
+
+
+
+//--------------------
+//Templates literals
+//--------------------
+
+// son cadenas de texto definidas con comillas invertidas o backticks (` `) en lugar de comillas simples o dobles. Permiten insertar variables, expresiones y crear textos multilínea de manera limpia.
+
+//Interpolacion de variables y expresiones
+//Usa la sintaxis ${expresión} para incrustar cualquier valor, operación matemática o llamada a función dentro del texto.
+
+const ProductoV = "cafe";
+const precio = 2500;
+const cantidad = 2;
+
+//forma moderna (template literal)
+const mensaje = `Compraste ${cantidad} unidades de ${producto}. Total: $${precio * cantidad}`;
+
+//También puedes usar operadores ternarios o funciones dentro de ${}:
+const stock = 0;
+console.log(`Estado: ${stock > 0 ? "Disponible" : "Agotado"}`);
+
+
+//Cadenas multilineas
+//Permiten escribir saltos de línea directamente en el código sin necesidad de usar \n ni concatenar con +.
+
+const tarjetaHtml = `
+  <div class="card">
+    <h2>${producto}</h2>
+    <p>Precio: $${precio}</p>
+  </div>
+`;
+
+//Nota: Todos los espacios en blanco y saltos de línea dentro de las comillas invertidas se conservan literalmente
+
+//Tagged Templates (uso avanzado)
+//Permiten procesar un template literal mediante una función antes de generar el string final. Es muy usado en librerías (como styled-components o consultas SQL seguras).
+
+function resaltar(cadenas, ...valores) {
+  return cadenas.reduce((acc, texto, i) => 
+    `${acc}${texto}${valores[i] ? `[${valores[i]}]` : ""}`, ""
+  );
+}
+
+//const usuario = "Camila";
+//const rol = "Admin";
+
+console.log(resaltar`Usuario ${usuario} con rol ${rol}`);
+// Resultado: "Usuario [Camila] con rol [Admin]"
