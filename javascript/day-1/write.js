@@ -284,3 +284,42 @@ function mostrarResumen({titulo, precio}) {
 }
 
 mostrarResumen(producto); //"laptop: $950"
+
+
+//----------------------
+//Operador Spread
+//----------------------
+
+//permite expandir los elementos de un iterable (como un array o string) o las propiedades de un objeto en lugares donde se esperan múltiples elementos o pares clave-valor. Es la herramienta principal para copiar y combinar datos de forma inmutable.
+
+//En arrays Evita modificar el array original por referencia
+
+const originales = [];
+const copia = [...originales];
+
+copia.push(4);
+console.log(originales);
+console.log(copia);
+
+//Combinar y agregar elementos, permite unir varios arrays o insertar nuevos valores en cualquier posicion
+const frutas = ["manzana", "pera"];
+const verduras = ["lechuga", "tomate"];
+
+const comida = [...frutas, "pan", ...verduras];
+//Resultado: ["manzana", "pera", "pan", "lechuga", "tomate"]
+
+
+//En objetos 
+//Copiar un objeto (copia superficial): Crea un nuevo objeto independiente en memoria.
+//const usuario = {nombre: "diego", rol: "user"};
+const copiaUsuario = {...usuario};
+
+
+//Combinar y sobreescribir propiedades
+//Si dos objetos tienen la misma propiedad, prevalece la última en escribirse (de izquierda a derecha).
+
+const datosBase = { nombre: "Diego", edad: 30, rol: "User" };
+const actualizacion = { edad: 31, pais: "Chile" };
+
+const perfilCompleto = { ...datosBase, ...actualizacion, activo: true };
+// Resultado: { nombre: "Diego", edad: 31, rol: "User", pais: "Chile", activo: true }
