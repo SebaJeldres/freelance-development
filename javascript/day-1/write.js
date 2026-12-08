@@ -373,3 +373,58 @@ function resaltar(cadenas, ...valores) {
 
 console.log(resaltar`Usuario ${usuario} con rol ${rol}`);
 // Resultado: "Usuario [Camila] con rol [Admin]"
+
+
+//-------------------------
+//Exportaciones nombradas
+//-------------------------
+
+//Permiten exportar múltiples variables, funciones o clases desde un mismo archivo. Al importarlas, debes usar el mismo nombre entre llaves {}.
+
+//matematicas,js
+export const PI = 3.1416;
+
+export function sumar(a, b) {
+    return a + b;
+}
+
+export const restar2 = (a, b) => a - b;
+
+//app.js
+import { PI, sumar, restar as sustraer } from "./matematicas.js";
+
+console.log(sumar(5, 3));     // 8
+console.log(sustraer(10, 4)); // 6 (renombrado con 'as')
+
+
+//------------------------
+//Exportacion por defecto 
+//------------------------
+
+//Cada archivo puede tener una sola exportación por defecto. Al importarla, no se usan llaves {} y puedes darle el nombre que prefieras.
+
+//usuario.js
+export default class Usuario {
+    constructor(nombre) {
+        this.nombre = nombre;
+    }
+}
+
+//app.js
+import MiUsuario from "./usuario.js";
+
+const user = new MiUsuario("elena");
+
+
+//-------------------------------
+//Combinar ambas e importar todo
+//-------------------------------
+
+
+//combinando default y named en una linea
+import MiUsuario, { rolPorDefecto } from "./usuario.js";
+
+//importar todo el modulo como un objeto
+import * as Mate from "./matematicas.js";
+console.log(Mate.pi);
+console.log(Mate.sumar(2, 3));
