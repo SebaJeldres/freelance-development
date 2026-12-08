@@ -169,3 +169,40 @@ for (const [clave, valor] of object.entries(user)) {
 for (const clave in user) {
     console.log(clave, user[clave]);
 }
+
+
+//--------------------
+//Metodos de arrays
+//--------------------
+
+//Los métodos map(), filter(), find() y reduce() son herramientas funcionales fundamentales en JavaScript. Todos recorren un array sin modificar el original (inmutabilidad) y reciben una función callback.
+
+const productos = [
+  { id: 1, nombre: "Teclado", precio: 50, stock: true },
+  { id: 2, nombre: "Mouse", precio: 25, stock: false },
+  { id: 3, nombre: "Monitor", precio: 200, stock: true },
+  { id: 4, nombre: "Audífonos", precio: 80, stock: true }
+];
+
+
+//.map() Transformar elementos
+
+//obtener solo los nombres en mayusculas
+const nombres = productos.map(prod => prod.nombre.toUpperCase());
+//Resultado ["TECLADO", "MOUSE", "MONITOR". "AUDIFONOS"]
+
+
+//.filter() Filtrar multiples elementos
+const disponibles = productos.filer(prod => prod.stock && prod.precio > 30);
+// Resultado [{ id: 1, ... }, { id: 3, ... }, { id: 4, ... }]
+
+//.find Buscar un unico elemento
+const monitor = productos.find(prod => prod.id === 3);
+// Resultado: { id: 3, nombre: "Monitor", precio: 200, stock: true }
+
+
+//.reduce() Acumular en un solo valor
+const total = productos.reduce((acumulador, prod) => {
+    return acumulador + prod.precio;
+}, 0);
+// Resultado: 355
