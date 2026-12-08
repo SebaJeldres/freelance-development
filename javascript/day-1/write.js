@@ -206,3 +206,40 @@ const total = productos.reduce((acumulador, prod) => {
     return acumulador + prod.precio;
 }, 0);
 // Resultado: 355
+
+
+//---------------------------
+// Destructuracion de objetos
+//---------------------------
+
+//Se utilizan llaves {} y el nombre de la variable debe coincidir con la clave de la propiedad del objeto. El orden no importa.
+
+const persona = {
+    nombre: "Sebastian",
+    edad: 23,
+    pais: "Chile"
+};
+
+//Extraccion basica
+//const {nombre, edad} = persona;
+
+console.log(nombre);
+console.log(edad);
+
+//Caracteristicas utiles en objetos
+
+//Renombrar variables: usa dos puntos : si quieres darle otro nombre a la variable
+const {nombre: nombreUsuario} = persona ;
+console.log(nombreUsuario);
+
+//Valores por defecto: usa = por su la propiedad no existe o es undefined
+const {rol = "invitado"} = persona;
+console.log(rol);
+
+//objetos anidados
+const empleado = {id: 1, contacto: {email: "sebastian@gmail.com"}};
+const {contacto: {email}} = empleado;
+console.log(email);
+
+
+
