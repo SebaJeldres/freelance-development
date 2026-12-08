@@ -243,3 +243,44 @@ console.log(email);
 
 
 
+//-------------------------
+//Destructuracion de arrays
+//-------------------------
+
+//Se utilizan corchetes [] y la extracción depende estrictamente de la posición (índice) del elemento. Puedes darle cualquier nombre a las variables.
+
+const colores = ["rojo", "verde", "azul", "amarillo"];
+
+//extraccion por posicion
+const [primero, segundo] = colores;
+console.log(primero);
+console.log(segundo);
+
+
+//omitir elementos
+const [, , tercero] = colores;
+console.log(tercero);
+
+//Operador rest(...) Agrupa el resto de los elementos enm un nuevo array
+const [principal, ...otrosColores] = colores;
+consoles.log(otrosColores); // ["verde", "azul", "amarillo"]
+
+//intercambiar variables sin variable temporal
+let a = 1, b = 2;
+[a, b] = [b, a]; //a = 2, b = 1
+
+
+
+//-------------------------------------------
+//Destructuracion en parametros de funciones
+//-------------------------------------------
+
+//Es muy común destructurar objetos directamente en los argumentos de una función para evitar escribir objeto.propiedad repetidamente.
+
+const producto = {titulo: "laptop", precio: 950};
+
+function mostrarResumen({titulo, precio}) {
+    console.log(`${titulo}: $${precio}`);
+}
+
+mostrarResumen(producto); //"laptop: $950"
