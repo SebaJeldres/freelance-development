@@ -42,6 +42,7 @@ console.log(disponibles);
 //Encontrar el servicio cuyo ID sea 3.
 const id_3 = services.find(ser => ser.id == 3);
 console.log(id_3);
+console.log("revisa aca")
 
 //Calcular la suma de los precios de todos los servicios.
 const total = services.reduce((acumulador, ser) => {
