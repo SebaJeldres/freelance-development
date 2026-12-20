@@ -1,6 +1,6 @@
 import Header from '../components/Header.jsx'
-import Services from '../components/Services.jsx'
 import Footer from '../components/Footer.jsx'
+import ServiceCard from '../components/ServiceCard.jsx'
 
 function Home() {
     return (
@@ -8,7 +8,7 @@ function Home() {
             <Header />
 
             <main>
-                <Services />
+                <ServiceCard />
             </main>
 
             <Footer />
