@@ -1,3 +1,5 @@
+import Card from './Card.jsx'
+
 const formatter = new Intl.NumberFormat("es-CL", {
     style: "currency",
     currency: "CLP"
@@ -9,10 +11,10 @@ function ProductsCard({name, price, category, available, discount = 0}) {
     const discountedPrice = price * (1 - discount);
 
     return (
-        <article>
+        <Card>
             <p>{category}</p>
             <h2>{name}</h2>
-            
+
             {discount > 0 ? (
                 <>
                     <p>{formatter.format(discountedPrice)}</p>
@@ -24,7 +26,7 @@ function ProductsCard({name, price, category, available, discount = 0}) {
             )}
 
             <p>{available ? "Disponible" : "Agotado"}</p>
-        </article>
+        </Card>
     )
 }
 
