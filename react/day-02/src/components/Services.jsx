@@ -1,10 +1,13 @@
 import ServiceCard from './ServiceCard.jsx'
+import Section from './Section.jsx'
 
 function Services() {
     return (
-        <section>
-            <h2>Nuestros servicios</h2>
-
+        <Section
+            title="Nuestros servicios"
+            description="Conoce nuestros servicios de barbería"
+        >
+            
             <ServiceCard
                 name="Corte clásico"
                 price={10000}
@@ -32,7 +35,7 @@ function Services() {
                 duration={60}
                 available={true}
             />
-        </section>
+        </Section>
     )
 }
 

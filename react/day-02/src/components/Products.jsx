@@ -1,9 +1,12 @@
 import ProductsCard from './ProductsCard.jsx'
+import Section from './Section.jsx'
+
 
 function Products() {
     return (
-        <section>
-            <h2>Nuestros Productos</h2>
+        <Section
+            title="Nuestros productos"
+        >
 
             <ProductsCard
                 name="Hamburguesa clásica"
@@ -36,7 +39,7 @@ function Products() {
                 available={true}
                 discount={0.2}
             />
-        </section>
+        </Section>
     )
 }
 
